@@ -1,5 +1,5 @@
 const prefix = 'battery-soh:' + self.registration.scope + ':';
-const name = prefix + 'v1';
+const name = prefix + 'v2';
 const root = self.registration.scope;
 const files = ['./', 'manifest.webmanifest', 'app.js', 'icon-192.png', 'icon-512.png', 'maskable.png'];
 const urls = files.map(path => new URL(path, root).href);
