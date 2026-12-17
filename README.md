@@ -3,12 +3,18 @@
 State-of-health estimation and analysis of the NASA B0005, B0006, B0007 and B0018
 batteries: 632 aligned cycles, nine features and five regression models.
 
+[Open the interactive presentation in Indonesian](https://marsel204.github.io/SoC_BatteryHealthAI/).
+Explore individual cycles, compare five models and inspect leave-one-battery-out
+predictions across 25 slides. To install it in Chrome or Edge, wait for
+**Siap offline** on the cover and select **Pasang aplikasi**.
+
 ```text
 Model/       fitted models, scalers and their checksum manifest
 Reports/     written findings, numerical results and figures
 Code/        app, training pipeline, analysis and HTML builders
 data/        original MATLAB recordings and the processed training CSV
 Web/HTML/    standalone HTML visualizations in English and Indonesian
+Web/Presentation/  installable presentation served by GitHub Pages
 ```
 
 Open the [English visualization](Web/HTML/index.html) or
@@ -30,6 +36,19 @@ uv pip install --python .venv/bin/python -r requirements.txt
 
 Open `http://127.0.0.1:8010`. The app combines data exploration, cycle telemetry,
 model comparison and inference. Its model charts use Chart.js and KaTeX from a CDN.
+
+## Preview and update the presentation
+
+Run `python -m http.server 4178 --bind 127.0.0.1 --directory Web/Presentation`
+from the repository root and open [the local presentation](http://127.0.0.1:4178/).
+After **Siap offline** appears, stop the server and reload to check offline access.
+External references still require an internet connection.
+
+GitHub Pages serves the root of `gh-pages`. When changing the presentation,
+increment the cache version in `Web/Presentation/sw.js`. After merging, copy the
+contents of `Web/Presentation/` (including `.nojekyll`) into a clean checkout of
+`gh-pages`, review the diff, commit and push. Merging into `main` alone does
+not redeploy the site.
 
 ## Train and reproduce
 
