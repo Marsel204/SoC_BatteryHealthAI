@@ -5,8 +5,7 @@ batteries: 632 aligned cycles, nine features and five regression models.
 
 [Open the interactive presentation in Indonesian](https://marsel204.github.io/SoC_BatteryHealthAI/).
 Explore individual cycles, compare five models and inspect leave-one-battery-out
-predictions across 25 slides. To install it in Chrome or Edge, wait for
-**Siap offline** on the cover and select **Pasang aplikasi**.
+predictions across 25 slides. The presentation opens directly in a browser.
 
 ```text
 Model/       fitted models, scalers and their checksum manifest
@@ -41,7 +40,7 @@ model comparison and inference. Its model charts use Chart.js and KaTeX from a C
 
 Run `python -m http.server 4178 --bind 127.0.0.1 --directory Web/Presentation`
 from the repository root and open [the local presentation](http://127.0.0.1:4178/).
-After **Siap offline** appears, stop the server and reload to check offline access.
+Once the service worker is active, stop the server and reload to check offline access.
 External references still require an internet connection.
 
 GitHub Pages serves the root of `gh-pages`. When changing the presentation,
